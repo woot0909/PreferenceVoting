@@ -4,6 +4,7 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
+import android.widget.ImageView;
 import android.widget.RatingBar;
 import android.widget.TextView;
 
@@ -14,6 +15,8 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 public class ResultActivity extends AppCompatActivity {
+    TextView textTitle;
+    ImageView imgv;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -27,7 +30,7 @@ public class ResultActivity extends AppCompatActivity {
         });
 
         Intent intent = getIntent();
-        int[] imgResArr = {R.drawable.idol01, R.drawable.idol02, R.drawable.idol03, R.drawable.idol03, R.drawable.idol04, R.drawable.idol05, R.drawable.idol06, R.drawable.idol07, R.drawable.idol08, R.drawable.idol09};
+        int[] imgResArr = {R.drawable.idol01, R.drawable.idol02, R.drawable.idol03, R.drawable.idol04, R.drawable.idol05, R.drawable.idol06, R.drawable.idol07, R.drawable.idol08, R.drawable.idol09};
         int[] voteCount = intent.getIntArrayExtra("voteCount");
         String[] idolNameArr = intent.getStringArrayExtra("idolNameArr");
 
@@ -37,12 +40,14 @@ public class ResultActivity extends AppCompatActivity {
         textTitle = findViewById(R.id.text_title);
         imgv = findViewById(R.id.imgv);
 
+//      투표수 중에 최대값 구하기
         int maxIndex = 0;
         int maxValue = voteCount[0];
 
         for (int i = 1; i < voteCount.length; i++) {
-            if(votecount[i] > maxValue){
+            if(voteCount[i] > maxValue){
                 maxValue = voteCount[i];
+                maxIndex = i;
             }
         }
 
